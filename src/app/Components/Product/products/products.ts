@@ -1,7 +1,7 @@
 import { Component, EventEmitter, OnInit, Output } from '@angular/core';
-import { ProductService } from '../../../../Shared/Services/product-service';
-import { IProduct } from '../../../../Models/iproduct';
-import { SharedSer } from '../../../../Shared/Services/shared-ser';
+import { IProduct } from '../../../Models/iproduct';
+import { ProductService } from '../../../Shared/Services/product-service';
+import { SharedSer } from '../../../Shared/Services/shared-ser';
 
 @Component({
   selector: 'app-products',

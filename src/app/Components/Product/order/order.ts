@@ -1,6 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { SharedSer } from '../../../../Shared/Services/shared-ser';
-
+import { SharedSer } from '../../../Shared/Services/shared-ser';
 @Component({
   selector: 'app-order',
   standalone: false,
