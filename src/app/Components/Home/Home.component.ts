@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { ProductService } from '../../Shared/Services/product-service';
 import { IProduct } from '../../Models/iproduct';
+import { Observable } from 'rxjs';
 
 @Component({
   selector: 'app-Home',
@@ -9,18 +10,11 @@ import { IProduct } from '../../Models/iproduct';
   standalone:false
 })
 export class HomeComponent implements OnInit {
-  products: IProduct[] = [];
+  products$!: Observable<IProduct[]>;
 
   constructor(private productService: ProductService) { }
 
   ngOnInit() {
-    this.productService.getAll().subscribe(
-      (data) => {
-        this.products = data.slice(0, 4); // عرض أول 4 منتجات فقط
-      },
-      (err) => {
-        this.products = [];
-      }
-    );
+    this.products$ = this.productService.getAll();
   }
 }

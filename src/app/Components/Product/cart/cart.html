@@ -1,2 +1,30 @@
-<p>cart works!</p>
-<button class="btn btn-primary" (click)="checkOut(`FromCartToOrder`)">CheckOut</button>
+<div class="container">
+    <h2 class="section-title">السلة</h2>
+    <div class="cart-table-wrap">
+        <table class="cart-table">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>اسم المنتج</th>
+                    <th>السعر</th>
+                    <th>العدد</th>
+                    <th>الإجمالي</th>
+                    <th>حذف</th>
+                </tr>
+            </thead>
+            <tbody>
+                <ng-container *ngFor="let cart of currentCarts;let i=index;">
+                    <tr>
+                        <td>{{i+1}}</td>
+                        <td>{{cart.name}}</td>
+                        <td>{{cart.price}}</td>
+                        <td>{{cart.count}}</td>
+                        <td>{{cart.count * cart.price}}</td>
+                        <td><button class="btn btn-small btn-danger" (click)="deleteCart(cart.id)">حذف</button></td>
+                    </tr>
+                </ng-container>
+            </tbody>
+        </table>
+    </div>
+    <button class="btn btn-full" (click)="checkOut(currentCarts)">تنفيذ الطلب</button>
+</div>

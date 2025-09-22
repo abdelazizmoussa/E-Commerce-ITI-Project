@@ -1,1 +1,21 @@
-<p>order works!</p>
+<div class="container">
+    <h2 class="section-title">الطلبات</h2>
+    <div class="order-table-wrap">
+        <table class="order-table">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>إجمالي الطلب</th>
+                </tr>
+            </thead>
+            <tbody>
+                <ng-container *ngFor="let order of currentOrders;let i=index;">
+                    <tr>
+                        <td>{{i+1}}</td>
+                        <td>{{order.orderTotalPrice}}</td>
+                    </tr>
+                </ng-container>
+            </tbody>
+        </table>
+    </div>
+</div>

@@ -1,19 +1,20 @@
-<div class="container ">
-    <h1>
-        Products
-    </h1>
-    <div class="row row-cols-1 row-cols-sm-2 row-cols-md-4">
-        <div *ngFor="let prd of currentPrds" class="col">
-            <div class="card" style="width: 18rem;">
-                <img [src]="prd.imgUrl" class="card-img-top" alt="...">
-                <div class="card-body">
-                    <h5 class="card-title">{{prd.name}}</h5>
-                    <p class="card-text">{{prd.quntity}}</p>
-                    <p class="card-text">{{prd.Price}}</p>
-                    <a href="#" class="btn btn-primary" (click)="addToCart(`ValueFromProductComp`)">AddToCart</a>
-                </div>
+<div class="container">
+    <h2 class="section-title">المنتجات</h2>
+    <div class="products-grid">
+        <ng-container *ngIf="products$ | async as currentPrds; else loading">
+        <div *ngFor="let prd of currentPrds" class="product-card">
+            <img [src]="prd.imgUrl" alt="صورة المنتج" class="product-img" />
+            <div class="product-info">
+                <h3 class="product-title">{{prd.name}}</h3>
+                <div class="product-qty">الكمية: {{prd.quntity}}</div>
+                <div class="product-price">السعر: {{prd.Price}} جنيه</div>
+                <input #quantityInp class="product-input" type="number" min="1" [max]="prd.quntity" placeholder="العدد" />
+                <button class="btn btn-small" (click)="addToCart(prd.Price,prd.quntity,quantityInp.value,prd.name)">أضف للسلة</button>
             </div>
-
         </div>
+        </ng-container>
+        <ng-template #loading>
+          <div>... جاري تحميل المنتجات</div>
+        </ng-template>
     </div>
 </div>

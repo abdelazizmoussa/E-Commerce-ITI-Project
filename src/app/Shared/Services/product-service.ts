@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { GenricService } from './genric-service';
-import { Observable } from 'rxjs';
+import { Observable, catchError, of } from 'rxjs';
 import { IProduct } from '../../Models/iproduct';
 
 @Injectable({
@@ -15,6 +15,8 @@ export class ProductService {
 
 
   getAll(): Observable<IProduct[]> {
-    return this.genericSer.getAll(this.entityName);
+    return this.genericSer.getAll(this.entityName).pipe(
+      catchError(() => of([]))
+    );
   }
 }
